@@ -57,14 +57,34 @@ export function extractSkillsFromText(text: string): string[] {
 }
 
 export function extractNameFromResume(text: string): string {
-  const lines = text.split('\n').filter(l => l.trim().length > 0);
-  // First non-empty line is usually the name
-  if (lines.length > 0) {
-    const firstLine = lines[0].trim();
-    if (firstLine.length < 60 && firstLine.length > 2) {
-      return firstLine;
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+
+  // Strategy 1: Look for a line that looks like a person's name (2-4 capitalized words, no special chars)
+  const namePattern = /^[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}$/;
+  for (const line of lines.slice(0, 5)) {
+    if (namePattern.test(line) && line.length < 40) {
+      return line;
     }
   }
+
+  // Strategy 2: First non-empty line that is short, doesn't look like an email/phone/url
+  for (const line of lines.slice(0, 3)) {
+    if (
+      line.length > 2 &&
+      line.length < 50 &&
+      !line.includes('@') &&
+      !line.includes('http') &&
+      !/^\+?\d[\d\s\-().]{6,}$/.test(line) &&
+      !/resume|curriculum|vitae|objective|summary|profile/i.test(line)
+    ) {
+      // Capitalize each word for clean display
+      return line
+        .split(/\s+/)
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+        .join(' ');
+    }
+  }
+
   return 'Unknown Candidate';
 }
 
@@ -169,6 +189,7 @@ export function evaluateCandidate(
 
 export function generateMeetingLink(): string {
   const chars = 'abcdefghijklmnopqrstuvwxyz';
-  const segment = () => Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
-  return `https://meet.hiring-platform.com/${segment()}-${segment()}-${segment()}`;
+  const seg3 = () => Array.from({ length: 3 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+  const seg4 = () => Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+  return `https://meet.google.com/${seg3()}-${seg4()}-${seg3()}`;
 }
