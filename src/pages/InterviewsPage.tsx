@@ -62,10 +62,21 @@ export default function InterviewsPage() {
 
     updateCandidate(form.candidateId, { status: 'interviewed' });
 
+    // Simulate sending email to candidate
+    const job = jobs.find(j => j.id === jobId);
+    const scheduledDate = new Date(form.scheduledAt);
+    if (candidate?.email) {
+      toast.success(
+        `📧 Meeting link sent to ${candidate.email}\n\nSubject: Interview for ${job?.title || 'Position'}\nDate: ${scheduledDate.toLocaleDateString()} at ${scheduledDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}\nLink: ${meetingLink}`,
+        { duration: 8000 }
+      );
+    } else {
+      toast.warning(`Interview scheduled but no email found for ${candidate?.name || 'candidate'}. Meeting link: ${meetingLink}`, { duration: 6000 });
+    }
+
     setOpen(false);
     setForm({ candidateId: '', jobId: '', scheduledAt: '', duration: 60, panelMembers: '' });
     refresh();
-    toast.success(`Interview scheduled. Meeting link: ${meetingLink}`);
   };
 
   const handleStatusChange = (id: string, status: Interview['status']) => {
