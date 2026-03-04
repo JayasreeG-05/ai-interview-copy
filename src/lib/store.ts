@@ -105,6 +105,12 @@ export function addEvaluation(evaluation: Omit<Evaluation, 'id' | 'createdAt'>):
   return newEval;
 }
 
+export function deleteEvaluation(id: string): void {
+  const evaluations = getEvaluations();
+  const updated = evaluations.filter(e => e.id !== id);
+  setItems(STORAGE_KEYS.EVALUATIONS, updated);
+}
+
 // Interviews
 export function getInterviews(): Interview[] {
   return getItems<Interview>(STORAGE_KEYS.INTERVIEWS);
@@ -132,7 +138,9 @@ export function updateInterview(id: string, updates: Partial<Interview>): Interv
 }
 
 export function deleteInterview(id: string): void {
-  setItems(STORAGE_KEYS.INTERVIEWS, getInterviews().filter(i => i.id !== id));
+  const interviews = getInterviews();
+  const updated = interviews.filter(i => i.id !== id);
+  setItems(STORAGE_KEYS.INTERVIEWS, updated);
 }
 
 // Increment applicant count

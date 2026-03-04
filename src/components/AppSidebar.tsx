@@ -53,12 +53,13 @@ export default function AppSidebar() {
         ))}
       </nav>
 
-      <div className="p-4 border-t border-sidebar-border">
+      {/* <div className="p-4 border-t border-sidebar-border">
         <div className="px-4 py-3 rounded-lg bg-sidebar-accent/30">
           <p className="text-xs text-sidebar-muted">All data stored locally</p>
           <p className="text-xs text-sidebar-primary font-medium mt-1">Frontend-powered AI</p>
         </div>
-      </div>
+      </div> */}
     </aside>
   );
 }
+
